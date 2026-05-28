@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-pink:    #F9C5D1;
+    --brand-rose:    #F4A0B8;
+    --brand-purple:  #C9A8E8;
+    --brand-violet:  #B08BD4;
+    --brand-lavender:#E8DAFF;
+    --brand-nude:    #F5E6D3;
+    --brand-cream:   #FFF8F5;
+    --brand-gold:    #D4AF7A;
+    --brand-dark:    #3D2545;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body bg-brand-cream text-brand-dark antialiased;
+    overflow-x: hidden;
+  }
+
+  * {
+    @apply box-border;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #FFF8F5;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(#F9C5D1, #C9A8E8);
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-8 py-4 rounded-full font-body font-semibold text-white text-sm tracking-wide transition-all duration-300;
+    background: linear-gradient(135deg, #C9A8E8 0%, #F4A0B8 100%);
+    box-shadow: 0 8px 30px rgba(201,168,232,0.45);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 40px rgba(201,168,232,0.55);
+  }
+  .btn-primary:active {
+    transform: translateY(0px);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-body font-semibold text-sm tracking-wide border-2 transition-all duration-300;
+    border-color: #C9A8E8;
+    color: #B08BD4;
+    background: transparent;
+  }
+  .btn-secondary:hover {
+    background: linear-gradient(135deg, #C9A8E8 0%, #F4A0B8 100%);
+    @apply text-white border-transparent;
+    box-shadow: 0 8px 30px rgba(201,168,232,0.35);
+    transform: translateY(-2px);
+  }
+
+  .card-product {
+    @apply relative rounded-3xl overflow-hidden transition-all duration-500;
+    background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(249,197,209,0.1) 100%);
+    box-shadow: 0 4px 30px rgba(201,168,232,0.15);
+    border: 1px solid rgba(201,168,232,0.2);
+  }
+  .card-product:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(176,139,212,0.3);
+    border-color: rgba(201,168,232,0.5);
+  }
+
+  .section-title {
+    @apply font-display text-3xl md:text-4xl lg:text-5xl font-bold leading-tight;
+    color: #3D2545;
+  }
+
+  .section-subtitle {
+    @apply font-body text-base md:text-lg leading-relaxed;
+    color: #8B6EA0;
+  }
+
+  .gold-accent {
+    background: linear-gradient(135deg, #D4AF7A, #B8922B);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .pink-gradient-text {
+    background: linear-gradient(135deg, #C9A8E8, #F4A0B8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.5);
+  }
+
+  .sparkle {
+    @apply absolute pointer-events-none;
+    animation: sparkleFloat 4s ease-in-out infinite;
+  }
+
+  .pattern-dots {
+    background-image: radial-gradient(#C9A8E8 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+}
+
+@layer utilities {
+  .text-shadow-soft {
+    text-shadow: 0 2px 20px rgba(176,139,212,0.3);
+  }
+
+  .border-brand {
+    border: 1px solid rgba(201,168,232,0.3);
+  }
+}
+
+@keyframes sparkleFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  25%       { transform: translateY(-8px) rotate(10deg); opacity: 0.7; }
+  75%       { transform: translateY(4px) rotate(-10deg); opacity: 0.9; }
+}
+
+@keyframes floatGently {
+  0%, 100% { transform: translateY(0px) rotate(-2deg); }
+  50%       { transform: translateY(-14px) rotate(2deg); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-float-gentle {
+  animation: floatGently 6s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+
+.whatsapp-pulse {
+  animation: pulse-soft 2.5s ease-in-out infinite;
+}
